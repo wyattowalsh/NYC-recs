@@ -21,7 +21,7 @@ npm run dev
 
 Vite prints the local URL. A specific free port can be requested with `npm run dev -- --port 4173`.
 
-The repository stores the exact npm lock snapshot as a checksum-verified Brotli snapshot split into reviewable Base64 parts. `npm run install:locked` restores `package-lock.json` and runs `npm ci`. After intentionally changing dependencies, run `npm run lock:freeze` and commit the updated `.locks/` files.
+The repository stores the exact npm lock snapshot as a single checksum-pinned Brotli archive. `npm run install:locked` restores `package-lock.json` and runs `npm ci`. After intentionally changing dependencies, run `npm run lock:freeze` and commit the updated `.locks/` files.
 
 The required release gate is:
 
@@ -56,8 +56,8 @@ npm run preview -- --port 4173
 | `src/lib/mapInteraction.ts` | Marker keyboard activation rules |
 | `src/lib/*.test.ts` | Content, state, keyboard, URL, and map-geometry regression tests |
 | `src/index.css` and `src/styles/` | Ordered Tailwind entrypoint and application style modules |
-| `.locks/` | Checksum-pinned compressed npm lock snapshot stored as ordered Base64 parts and restored by `npm run install:locked` |
-| `scripts/restore-lock.mjs` / `scripts/freeze-lock.mjs` | Restore and update the exact npm dependency graph without committing generated lock text |
+| `.locks/` | Single checksum-pinned Brotli snapshot of the npm lockfile, restored by `npm run install:locked` |
+| `scripts/restore-lock.mjs` / `scripts/freeze-lock.mjs` | Restore and update the compressed npm dependency graph without committing generated lock text |
 | `scripts/generate-og.mjs` | Deterministically materializes the 1200×630 social sharing PNG without external image dependencies |
 | `scripts/generate-notices.mjs` | Generates deduplicated third-party notices from the committed lockfile and installed package metadata |
 | `vercel.json` | Deterministic install/build commands, security headers, and immutable hashed-asset caching |
